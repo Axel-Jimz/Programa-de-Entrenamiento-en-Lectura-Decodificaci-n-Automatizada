@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Lector Rítmico</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- MENÚ PRINCIPAL -->
+  <div id="main-menu" class="screen active">
+    <div class="header">
+      <h1 class="screen-title">Lector Rítmico</h1>
+    </div>
+    
+    <div class="content main-menu">
+      <h2 class="main-title">Entrenamiento de Lectura Rítmica</h2>
+      <p class="main-subtitle">Mejora tu fluidez lectora con metrónomo ajustable</p>
+      
+      <div class="menu-grid">
+        <div class="menu-card" data-action="navigate" data-target="metronome">
+          <div class="menu-card-icon">🎵</div>
+          <h3 class="menu-card-title">Iniciar Entrenamiento</h3>
+          <p class="menu-card-desc">Lee una palabra por cada clic del metrónomo</p>
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h3>Cómo usar:</h3>
+        <ol>
+          <li>Selecciona la categoría de palabras</li>
+          <li>Ajusta la velocidad (PPM) a tu nivel</li>
+          <li>Presiona ▶ para comenzar</li>
+          <li>Lee una palabra por cada clic</li>
+        </ol>
+      </div>
+      
+      <div class="achievements-container">
+        <h3>Tus Logros</h3>
+        <div class="achievements-grid" id="achievements-grid">
+          <!-- Los logros se generarán dinámicamente -->
+        </div>
+      </div>
+      
+      <div class="customization-container">
+        <div class="section">
+          <h3>Personalización Visual</h3>
+          <div class="color-presets">
+            <button class="color-preset" data-preset="default">Normal</button>
+            <button class="color-preset" data-preset="dyslexia">Dislexia</button>
+            <button class="color-preset" data-preset="dark">Modo Oscuro</button>
+            <button class="color-preset" data-preset="high-contrast">Alto Contraste</button>
+          </div>
+          <div class="font-size-control">
+            <span>Tamaño:</span>
+            <button id="font-down">-</button>
+            <span id="font-value">Mediano</span>
+            <button id="font-up">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULO: METRÓNOMO -->
+  <div id="metronome" class="screen">
+    <div class="header">
+      <button class="back-btn" data-action="navigate" data-target="main-menu"><</button>
+      <h1 class="screen-title">Lector Rítmico</h1>
+    </div>
+    
+    <div class="content">
+      <div class="section metronome-config">
+        <div class="category-selector" id="metronome-category"></div>
+        
+        <div class="bpm-display">
+          <div class="bpm-value" id="metronome-bpm">40</div>
+          <div class="bpm-label">PPM</div>
+          <div class="bpm-range">Rango: 40 → 80 PPM</div>
+        </div>
+        
+        <div class="bpm-controls">
+          <button id="metronome-bpm-down" class="btn btn-outline">-5 PPM</button>
+          <button id="metronome-bpm-up" class="btn btn-outline">+5 PPM</button>
+        </div>
+      </div>
+      
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">0/15</div>
+      </div>
+      
+      <div id="metronome-word" class="current-word-container">
+        Selecciona palabras y presiona ▶
+      </div>
+      
+      <div class="metronome-hint">
+        Lee una palabra por cada clic del metrónomo
+      </div>
+      
+      <div class="controls-row">
+        <button id="metronome-toggle" class="btn btn-success">
+          <span>▶</span> Iniciar
+        </button>
+        <button id="metronome-reset" class="btn btn-danger" disabled>
+          <span>🔄</span> Reiniciar
+        </button>
+      </div>
+      
+      <div id="metronome-stats" class="stats-container" style="display: none;">
+        <div class="section stats-section">
+          <h3>Resumen del Entrenamiento</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value" id="metronome-stats-words">0</div>
+              <div class="stat-label">Palabras</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="metronome-stats-time">0:00</div>
+              <div class="stat-label">Tiempo</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="metronome-stats-bpm">40</div>
+              <div class="stat-label">PPM</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="metronome-stats-category">Animales</div>
+              <div class="stat-label">Categoría</div>
+            </div>
+          </div>
+          
+          <div class="progress-chart-container">
+            <h3>Tu Progreso</h3>
+            <div class="chart">
+              <div class="chart-bar" id="chart-speed"></div>
+              <div class="chart-bar" id="chart-completion"></div>
+            </div>
+            <div class="chart-legend">
+              <div><span class="legend-color" style="background-color: #3b82f6;"></span> Velocidad (PPM)</div>
+              <div><span class="legend-color" style="background-color: #10b981;"></span> Completitud</div>
+            </div>
+          </div>
+          
+          <button id="metronome-stats-close" class="btn" style="margin-top: 1rem;">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS - CARGA MODULAR -->
+  <script src="data/wordlists.js"></script>
+  <script src="js/utils/array.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/core/navigation.js"></script>
+  <script src="js/modules/metronome/metronome.ui.js"></script>
+  <script src="js/modules/metronome/metronome.js"></script>
+  <script src="js/core/app.js"></script>
+</body>
+</html>
